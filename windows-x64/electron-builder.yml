@@ -32,3 +32,8 @@ nsis:
   deleteAppDataOnUninstall: false
 portable:
   artifactName: "${productName}-${version}-portable-win-x64.${ext}"
+publish:
+  provider: github
+  owner: Instagram-mhamd
+  repo: dawnlod-web
+  releaseType: release
