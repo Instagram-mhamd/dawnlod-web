@@ -76,7 +76,6 @@ jobs:
           path: |
             release/*.exe
             release/*.blockmap
-            release/latest.yml
           retention-days: 30
 
       - name: Publish GitHub Release on Tag
@@ -86,6 +85,5 @@ jobs:
           files: |
             release/*.exe
             release/*.blockmap
-            release/latest.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -80,7 +80,6 @@ jobs:
           path: |
             windows-x64/release/*.exe
             windows-x64/release/*.blockmap
-            windows-x64/release/latest.yml
           retention-days: 30
 
       - name: Publish GitHub Release on Tag
@@ -90,6 +89,5 @@ jobs:
           files: |
             windows-x64/release/*.exe
             windows-x64/release/*.blockmap
-            windows-x64/release/latest.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
