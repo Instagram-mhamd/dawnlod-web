@@ -1,0 +1,20 @@
+{
+  "name": "barq-downloader-win64",
+  "productName": "Barq Downloader",
+  "version": "1.0.0",
+  "description": "متصفح مدمج ومدير تنزيل متعدد المسارات ومثبّت تطبيقات ذكي لنظام ويندوز 64-بت",
+  "main": "electron/main.js",
+  "author": "Barq",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --dir --win --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

@@ -1,0 +1,91 @@
+name: Build Windows x64 Installer
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate Windows app icon (PNG & ICO)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "assets/icon.ico")) {
+            New-Item -ItemType Directory -Force -Path "assets" | Out-Null
+            Add-Type -AssemblyName System.Drawing
+            $bmp = New-Object System.Drawing.Bitmap 256, 256
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+            $bgBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(29, 78, 216))
+            $g.FillRectangle($bgBrush, 0, 0, 256, 256)
+            $whiteBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
+            [System.Drawing.Point[]]$bolt = @(
+              [System.Drawing.Point]::new(146, 36),
+              [System.Drawing.Point]::new(86, 134),
+              [System.Drawing.Point]::new(132, 134),
+              [System.Drawing.Point]::new(112, 186),
+              [System.Drawing.Point]::new(112, 174),
+              [System.Drawing.Point]::new(84, 174),
+              [System.Drawing.Point]::new(128, 224),
+              [System.Drawing.Point]::new(172, 174),
+              [System.Drawing.Point]::new(144, 174),
+              [System.Drawing.Point]::new(168, 108),
+              [System.Drawing.Point]::new(126, 108)
+            )
+            $g.FillPolygon($whiteBrush, $bolt)
+            $bmp.Save("assets/icon.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $hIcon = $bmp.GetHicon()
+            $icon = [System.Drawing.Icon]::FromHandle($hIcon)
+            $fs = [System.IO.File]::OpenWrite("assets/icon.ico")
+            $icon.Save($fs)
+            $fs.Close()
+            $icon.Dispose()
+            $g.Dispose()
+            $bmp.Dispose()
+          }
+
+      - name: Build Windows x64 NSIS Installer & Portable EXE
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload Windows x64 Installers as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Barq-Downloader-Windows-x64
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/latest.yml
+          retention-days: 30
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.blockmap
+            release/latest.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

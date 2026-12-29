@@ -1,0 +1,6 @@
+{
+  "name": "برق — متصفح ومدير تنزيل ويندوز 64-بت",
+  "description": "تطبيق متصفح مدمج ومدير تنزيل متعدد المسارات ومثبّت تطبيقات ذكي مع حزمة ويندوز 64-بت جاهزة للبناء على GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

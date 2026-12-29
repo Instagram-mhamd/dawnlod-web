@@ -1,0 +1,37 @@
+appId: com.barq.downloader.win64
+productName: Barq Downloader
+copyright: Copyright © 2026 Barq
+directories:
+  output: release
+  buildResources: assets
+files:
+  - electron/**/*
+  - src/**/*
+  - assets/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-win-x64-${arch}.${ext}"
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "Barq Downloader"
+  installerLanguages:
+    - ar
+    - en_US
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: "${productName}-${version}-portable-win-x64.${ext}"
+publish:
+  provider: github
+  releaseType: release

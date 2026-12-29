@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>برق — متصفح ومدير تنزيل ويندوز 64-بت</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">برق</div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="browser">المتصفح المدمج</button>
+          <button class="nav-item" data-view="downloads">التنزيلات <span id="nav-dl-count" class="nav-count"></span></button>
+          <button class="nav-item" data-view="installers">مثبّت التطبيقات <span id="nav-inst-count" class="nav-count"></span></button>
+          <button class="nav-item" data-view="network">الشبكات والسرعة</button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="dir-label">مجلد الحفظ</div>
+          <div id="download-dir-text" class="dir-value" dir="ltr">Downloads/BarqDownloads</div>
+          <button id="btn-pick-folder" class="btn-secondary full">تغيير المجلد</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- Browser View -->
+        <section id="view-browser" class="view active">
+          <div class="browser-toolbar">
+            <button id="btn-back" class="icon-btn" title="رجوع">→</button>
+            <button id="btn-forward" class="icon-btn" title="تقدم">←</button>
+            <button id="btn-reload" class="icon-btn" title="إعادة تحميل">↻</button>
+            <form id="browser-form" class="url-form">
+              <input
+                id="url-input"
+                type="text"
+                dir="ltr"
+                placeholder="أدخل رابط موقع أو ابحث (مثال: https://github.com أو https://www.7-zip.org)"
+              />
+              <button type="submit" class="btn-primary">انتقال</button>
+            </form>
+            <button id="btn-capture-url" class="btn-secondary" title="تنزيل الرابط الحالي عبر محرك برق">تنزيل مباشر</button>
+          </div>
+          <div class="bookmarks-bar">
+            <span class="bookmark-label">روابط سريعة</span>
+            <button class="bookmark-btn" data-url="https://www.7-zip.org/download.html">7-Zip</button>
+            <button class="bookmark-btn" data-url="https://code.visualstudio.com/download">VS Code</button>
+            <button class="bookmark-btn" data-url="https://www.videolan.org/vlc/">VLC</button>
+            <button class="bookmark-btn" data-url="https://git-scm.com/download/win">Git for Windows</button>
+            <button class="bookmark-btn" data-url="https://duckduckgo.com">بحث DuckDuckGo</button>
+          </div>
+          <div class="browser-notice">
+            أي نقرة تنزيل داخل المتصفح يتم التقاطها تلقائياً وتحويلها إلى محرك برق متعدد المسارات.
+          </div>
+          <div class="webview-wrap">
+            <webview
+              id="browser-webview"
+              src="https://www.7-zip.org/download.html"
+              partition="persist:barq-browser"
+              allowpopups
+            ></webview>
+          </div>
+        </section>
+
+        <!-- Downloads View -->
+        <section id="view-downloads" class="view">
+          <div class="view-header">
+            <div>
+              <h1>مدير التنزيلات</h1>
+              <p class="subtitle">تنزيل متوازٍ حتى 32 مساراً مع إمكانية الإيقاف والاستكمال وتوزيع الشبكات.</p>
+            </div>
+            <div class="header-metric" id="total-speed-display" dir="ltr">0 KB/s</div>
+          </div>
+
+          <form id="direct-download-form" class="add-box">
+            <input
+              id="direct-url-input"
+              type="url"
+              dir="ltr"
+              required
+              placeholder="الصق رابط التنزيل المباشر هنا (http:// أو https://)"
+            />
+            <button type="submit" class="btn-primary">بدء التنزيل السريع</button>
+          </form>
+
+          <div id="downloads-list" class="list-container"></div>
+          <div id="downloads-empty" class="empty-state">
+            لا توجد تنزيلات حالياً. افتح أي موقع من المتصفح المدمج واضغط على زر التنزيل، أو الصق رابطاً مباشراً أعلاه.
+          </div>
+        </section>
+
+        <!-- Installers View -->
+        <section id="view-installers" class="view">
+          <div class="view-header">
+            <div>
+              <h1>مثبّت التطبيقات الذكي</h1>
+              <p class="subtitle">تظهر هنا جميع ملفات التثبيت (.exe / .msi / .msix) الجاهزة للتشغيل بعد التحقق من بصمة SHA-256.</p>
+            </div>
+          </div>
+          <div id="installers-list" class="list-container"></div>
+          <div id="installers-empty" class="empty-state">
+            لم يتم تنزيل أي مثبّت تطبيقات بعد.
+          </div>
+        </section>
+
+        <!-- Network View -->
+        <section id="view-network" class="view">
+          <div class="view-header">
+            <div>
+              <h1>الشبكات وتسريع التنزيل</h1>
+              <p class="subtitle">إدارة المسارات المتوازية وتوزيع الاتصالات عبر بطاقات الشبكة المتصلة فعلياً باللابتوب.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">عدد المسارات المتوازية لكل ملف</div>
+                <div class="setting-desc">يزيد تقسيم الملف من استغلال كامل سرعة الاتصال عند دعم الخادم للـ HTTP Range.</div>
+              </div>
+              <div class="control-inline">
+                <input id="streams-range" type="range" min="1" max="32" value="16" />
+                <span id="streams-value" class="mono-num">16</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">توزيع المسارات على جميع بطاقات الشبكة المتصلة</div>
+                <div class="setting-desc">يوزّع المسارات بالتناوب بين Wi-Fi و Ethernet و USB Tethering إن كانت متصلة معاً.</div>
+              </div>
+              <label class="toggle">
+                <input id="bind-all-toggle" type="checkbox" checked />
+                <span>تفعيل</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2>بطاقات الشبكة المكتشفة على هذا الجهاز</h2>
+            <button id="btn-refresh-ifaces" class="btn-secondary">تحديث القائمة</button>
+          </div>
+          <div id="interfaces-list" class="panel"></div>
+
+          <p class="honest-note">
+            ملاحظة: يرفع المحرك سرعة التنزيل لأقصى طاقة متاحة عبر فتح اتصالات متوازية وتوزيعها على البطاقات النشطة ورفع أولوية التطبيق في ويندوز، وتبقى السرعة القصوى محكومة بسعة مزود الإنترنت والخادم المصدر.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
