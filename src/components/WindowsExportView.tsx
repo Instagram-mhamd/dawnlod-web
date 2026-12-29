@@ -104,6 +104,21 @@ export function WindowsExportView({ onCopyText }: WindowsExportViewProps) {
         </a>
       </div>
 
+      {/* Root workflow notice */}
+      <div className="rounded-xl border border-[#C7D7FE] bg-[#EEF4FF] p-4 text-xs leading-relaxed text-[#1E3A8A] dark:border-[#243B6B] dark:bg-[#142038] dark:text-[#BFDBFE]">
+        <div className="font-semibold">تمت إضافة مسار البناء في جذر المشروع مباشرة ليراه GitHub تلقائياً:</div>
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono" dir="ltr">
+          <span>/.github/workflows/build-windows-x64.yml</span>
+          <span aria-hidden="true">·</span>
+          <span>/build-windows.bat</span>
+          <span aria-hidden="true">·</span>
+          <span>/windows-x64/</span>
+        </div>
+        <p className="mt-1.5 opacity-90">
+          ملاحظة مهمة: إذا رفعت الملفات عبر سحب وإفلات المتصفح في GitHub فقد يتجاهل المجلدات المخفية التي تبدأ بنقطة مثل <span dir="ltr" className="font-mono">.github</span>. استخدم أوامر <span dir="ltr" className="font-mono">git push</span> بالأسفل أو افتح <span dir="ltr" className="font-mono">.github/workflows/build-windows-x64.yml</span> من القائمة واضغط «نسخ الملف» ثم أنشئه في GitHub عبر Add file ← Create new file.
+        </p>
+      </div>
+
       {/* GitHub upload instructions */}
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-[#E2E6EC] bg-white p-5 dark:border-[#242B36] dark:bg-[#13171F]">

@@ -246,7 +246,7 @@ app.get('/api/export-windows-zip', (_req: Request, res: Response) => {
   walkProjectFiles(WIN_PROJECT_DIR, WIN_PROJECT_DIR, files);
   for (const file of files) {
     const fullPath = path.join(WIN_PROJECT_DIR, file.path);
-    archive.file(fullPath, { name: `barq-windows-x64/${file.path}` });
+    archive.file(fullPath, { name: file.path });
   }
   archive.finalize().catch(() => {
     if (!res.headersSent) {
