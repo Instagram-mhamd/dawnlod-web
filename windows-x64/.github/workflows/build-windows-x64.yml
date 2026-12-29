@@ -65,9 +65,11 @@ jobs:
           }
 
       - name: Build Windows x64 NSIS Installer & Portable EXE
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win --x64 --publish never
+        run: >-
+          npx electron-builder --win --x64 --publish never
+          -c.publish.provider=github
+          -c.publish.owner="${{ github.repository_owner }}"
+          -c.publish.repo="${{ github.event.repository.name }}"
 
       - name: Upload Windows x64 Installers as Artifact
         uses: actions/upload-artifact@v4
